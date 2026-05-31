@@ -1,0 +1,684 @@
+.dashboard-container {
+    display: flex;
+    min-height: 80vh;
+}
+
+.dashboard-sidebar {
+    width: 200px;
+    background-color: var(--accent-color);
+    padding: 1rem;
+    border-right: 1px solid #ddd;
+    flex-shrink: 0;
+    margin-bottom: 20px;
+}
+
+.dashboard-tab {
+    display: block;
+    margin-bottom: 10px;
+    padding: 10px;
+    width: 100%;
+    background-color: #fff;
+    border: 0.5px solid #fff;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.2s;
+    font-family: "Poppins", sans-serif;
+    font-weight: bold;
+    color: #222;
+    text-align: center;
+}
+
+.dashboard-tab:hover {
+    background-color: #e0e0e0;
+}
+
+.dashboard-content h2 {
+    margin: 0 !important;
+    padding-left: 1rem;
+}
+
+.dashboard-content {
+    padding-top: 0rem;
+    padding-left: 1.5rem;
+}
+
+
+
+/* h2 */
+h2 {
+    padding: 1rem;
+    font-family: "Poppins", sans-serif;
+    font-weight:bold;
+    color: #222;
+    font-size: 1.8rem;;
+  
+}
+
+
+
+/* viewmode */
+.view-mode {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    margin-left: 1rem;
+    margin-bottom: 1rem;
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    /* Text + Image */
+    grid-template-rows: auto auto;
+    /* Content + Actions */
+    width: 70%;
+    box-sizing: border-box;
+}
+
+.view-content {
+    display: contents;
+    /* Inherit grid structure from parent */
+}
+
+
+.view-content div {
+    gap: 0.5rem;
+}
+
+
+.view-mode img {
+    grid-column: 2;
+    grid-row: 1 / 2;
+    width: 300px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Buttons container at bottom */
+.service-actions {
+    grid-column: 1 / -1;
+    /* Full width */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+
+
+/* rating */
+.view-content p:nth-child(3) {
+    font-size: var(--text-size);
+    position: relative;
+
+}
+
+.view-content p:nth-child(3)::before {
+    content: "★ ";
+    left: 0;
+    top: 0;
+    font-size: 14px;
+    color: var(--star-color);
+}
+
+/* edit button */
+.service-actions button {
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.button.edit {
+    background-color: #aaa;
+}
+
+.service-actions .button.edit:hover {
+    background-color: #888;
+}
+
+/* remove button */
+.service-actions .button.danger {
+    background-color: #e74c3c;
+}
+
+.service-actions .button.danger:hover {
+    background-color: #c0392b;
+
+}
+
+/* promote button */
+.service-actions .purchase_button {
+    background-color: #3d82a0;
+}
+
+.service-actions .purchase_button:hover {
+    background-color: #326d88;
+}
+
+.promoted {
+    background-color: #dff0d8;
+    /* Light green background */
+    color: #3c763d;
+    /* Dark green text */
+    padding: 8px 12px;
+    border: 1px solid #c1e2b3;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+
+
+/* expand button */
+.button.expand {
+    background-color: black;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+
+
+/* editmode */
+
+
+.addImg {
+    display: flex;
+    align-items: center;
+    /* vertically center input with image */
+    gap: 1rem;
+    /* space between image and input */
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.input_image {
+    width: 100%;
+    margin-top: 0.5rem;
+}
+
+.edit-mode img {
+    margin-top: 0rem;
+    margin-bottom: 1.5rem;
+    width: 300px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+
+
+/* Edit form styles */
+/* Form container */
+.edit-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    background-color: #f9f9f9;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 90%;
+    margin-left: 1rem;
+}
+
+
+/* to remove the up/down arrows*/
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Only make labels slightly bold */
+.edit-mode label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #333;
+    display: block;
+    margin-bottom: 0.4rem;
+}
+
+/* Inputs and textarea styling */
+.edit-mode input[type="text"],
+.edit-mode input[type="number"],
+.edit-mode textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: white;
+    box-sizing: border-box;
+    margin-bottom: 0.6rem;
+    /* add spacing between label+input sets */
+}
+
+/* Textarea adjustment */
+.edit-mode textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* All buttons inside form */
+.edit-mode button {
+    padding: 8px 14px;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-right: 10px;
+}
+
+/* Submit button */
+.edit-mode button[type="submit"] {
+    background-color: #3f87a6;
+    color: white;
+}
+
+.edit-mode button[type="submit"]:hover {
+    background-color: #326d88;
+}
+
+/* Cancel button */
+.edit-mode button[type="button"] {
+    background-color: #aaa;
+    color: white;
+}
+
+.edit-mode button[type="button"]:hover {
+    background-color: #888;
+}
+
+.edit-mode .input_image {
+    margin-bottom: 1.5rem;
+}
+
+
+.order-card {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    margin-left: 1rem;
+    margin-bottom: 1rem;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.order-info {
+    margin-bottom: 1rem;
+}
+
+/* status button */
+
+.status_button {
+    background-color: #aaa;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+}
+
+.status_button:hover {
+    background-color: #888;
+}
+
+.order.button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 0.5rem;
+}
+
+/* admin dashboard */
+.admin-section {
+    background-color: #fff;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin: 0 1rem 1.5rem 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    width: 90%;
+}
+
+.admin-section h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    color: #333;
+    font-size: 1.4rem;
+}
+
+/* Table styles */
+.admin-section table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.admin-section th {
+    color: #333;
+    font-weight: 600;
+    text-align: left;
+    padding: 12px;
+}
+
+.admin-section td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+/* Form styles */
+.admin-section form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.admin-section input[type="text"] {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    flex-grow: 1;
+    max-width: 300px;
+}
+
+/* Button styles */
+.admin-section button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.admin-section button.elevate_user {
+    background-color: #4CAF50;
+    
+}
+
+.admin-section button.elevate_user:hover {
+    background-color: #45a049;
+}
+
+.admin-section form button.demote_user {
+    background-color: #e74c3c;
+}
+
+.admin-section form button.demote_user:hover {
+    background-color: #c0392b;
+}
+
+.admin-section form button.add_category {
+    background-color: #3d82a0;
+}
+
+.admin-section form button.add_category:hover {
+    background-color: #326d88;
+}
+
+/* Category list styles */
+.admin-section ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.admin-section ul li {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+}
+
+.admin-section ul li:last-child {
+    border-bottom: none;
+}
+
+/* Message display */
+#success_message, #error_message {
+    padding: 12px 15px;
+    margin: 0 1rem 1.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 500;
+    width: 90%;
+}
+
+#success_message {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 4px;
+
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+#error_message {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 4px;
+
+    background-color: #ffecec;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+@media (max-width: 1100px) {
+
+    /* my services */
+    .view-mode {
+        grid-template-columns: 1fr;
+        width: 90%;
+    }
+
+    .view-mode img {
+        grid-column: 1;
+        grid-row: 2;
+        width: 100%;
+        max-width: 300px;
+        margin: 1rem 0;
+    }
+
+    .view-content div {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .service-actions {
+        justify-content: flex-start;
+        gap: 15px;
+    }
+
+    .service-actions button {
+        padding: 8px 12px;
+    }
+
+    .promoted {
+        margin: 10px 0;
+    }
+
+    /* edit service */
+    .edit-mode {
+        width: 90%;
+    }
+
+    .edit-mode textarea {
+        min-height: 100px;
+    }
+
+    .edit-mode button {
+        padding: 10px 16px;
+        font-size: 1rem;
+    }
+
+    /* my orders */
+    .order-card {
+        width: 90%;
+    }
+
+    .order-button {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .order-button button {
+        margin-bottom: 10px;
+        width: 100%;
+    }
+
+    .contact_freelancer, .contact_freelancer2 {
+        width: 100%;
+    }
+
+    /* admin dashboard */
+    .admin-section {
+        width: 95%;
+    }
+
+    .admin-section form {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-section input[type="text"] {
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 10px;
+    }
+
+    #success_message, #error_message {
+        width: 95%;
+    }
+    
+    .admin-section table {
+        font-size: 0.9rem;
+    }
+    
+    .admin-section td, .admin-section th {
+        padding: 10px 8px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    /* my services */
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    .view-mode {
+        width: 95%;
+        margin-left: 0;
+        padding: 1rem;
+    }
+
+    /* edit service */
+    .edit-mode {
+        width: 95%;
+        margin-left: 0;
+        padding: 12px;
+    }
+
+    .addImg {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .edit-mode img {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        margin-bottom: 1rem;
+    }
+
+    .edit-mode button {
+        width: 100%;
+        margin-bottom: 0.5rem;
+        margin-right: 0;
+        padding: 12px;
+    }
+
+    .edit-mode label {
+        font-size: 1rem;
+    }
+
+    .edit-mode input[type="text"],
+    .edit-mode input[type="number"],
+    .edit-mode textarea {
+        padding: 12px;
+        font-size: 1rem;
+    }
+
+    /* my orders */
+    .order-card {
+        width: 95%;
+        margin-left: 0;
+        padding: 1rem;
+    }
+
+    .order-info h3 {
+        font-size: 1.1rem;
+    }
+
+    .order-info p {
+        font-size: 0.9rem;
+    }
+
+    /* admin dashboard */
+    .admin-section {
+        width: 95%;
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    .admin-section th:nth-child(2), 
+    .admin-section td:nth-child(2) {
+        display: none; /* Hide email column on very small screens */
+    }
+    
+    .admin-section button {
+        width: 100%;
+        padding: 10px;
+    }
+    
+    .admin-section form {
+        width: 100%;
+    }
+    
+    #success_message, #error_message {
+        width: 95%;
+        margin-left: 0;
+    }
+}
